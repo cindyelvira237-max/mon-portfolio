@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio | Elvira</title>
+    <style>/* --- Variables globales & Reset --- */
+:root {
+    --primary-color: #2563eb;    /* Bleu moderne */
+    --secondary-color: #1e293b;  /* Ardoise sombre */
+    --text-color: #334155;       /* Gris texte */
+    --bg-light: #f8fafc;         /* Fond clair alternative */
+    --white: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--white);
+}
+
+/* --- Composants réutilisables --- */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: var(--primary-color);
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn.primary:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background-color: transparent;
+    color: var(--secondary-color);
+    border: 2px solid var(--secondary-color);
+}
+
+.btn.secondary:hover {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* --- Barre de navigation --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.btn-nav {
+    background-color: var(--primary-color);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 20px;
+}
+
+.btn-nav:hover {
+    background-color: #1d4ed8;
+    color: var(--white) !important;
+}
+
+/* --- Section Hero --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+.hero-content .highlight {
+    color: var(--primary-color);
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+.hero-buttons .btn {
+    margin: 0 10px;
+}
+
+/* --- Section À propos --- */
+.about-text {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.15rem;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+}
+
+/* --- Section Compétences --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.skill-card {
+    background-color: var(--white);
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.skill-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.skill-card h3 {
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.skill-card p {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tags li {
+    background-color: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* --- Section Projets --- */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 100px;
+}
+
+.project-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.project-info {
+    padding: 30px;
+}
+
+.project-info h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.project-info p {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.project-tags span {
+    display: inline-block;
+    background-color: #eff6ff;
+    color: var(--primary-color);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+/* --- Section Contact --- */
+.contact-subtitle {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 219, 0.1);
+}
+
+.contact-form .btn {
+    width: 100%;
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--secondary-color);
+    color: #94a3b8;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9rem;
+}
+
+/* --- Adaptabilité Mobile (Responsive) --- */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Une vraie navbar de mobile utiliserait du JS pour un menu burger */
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+}</style>
+</head>
+<body style="background: linear-gradient(rgb(8, 8, 37));">
+
+    <!-- Barre de navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Elvira<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#contact" class="btn-nav">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Section Accueil / Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Bonjour, je suis <span class="highlight"> TEDHIO NJOYA CINDY ELVIRA</span></h1>
+            <p>Étudiante en 1ère année informatique, passionnée par l'architecture des systèmes, le développement web et la gestion des base de données... j'apprend continuellement pour mieux evoluer dans ce dommaine.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary">Voir mes projets</a>
+                <a href="#contact" class="btn secondary">Me contacter</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section À propos -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">À Propos De Moi</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Je suis Elvira, étudiante en informatique. Depuis mon entrée à l'université, je me passionne pour la compréhension profonde des systèmes , de l'architecture machine aux interfaces web, en passant par les réseaux et le cloud.</p>
+                     <p>Au-delà des cours, j'explore le développement web, le déploiement de services cloud avec Docker, et la conception d'interfaces modernes tel que une calculatrice interactive en HTML/CSS/JS... J'ai aussi travaillé sur des machines virtuelles Ubuntu Desktop et Ubuntu Server,.</p>
+                     <p>Mon objectif : devenir une ingénieure complète, aussi à l'aise avec le backend et les systèmes qu'avec le frontend et l'expérience utilisateur.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Compétences -->
+    <section id="skills" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Mes Compétences</h2>
+            <div class="skills-grid">
+                
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fa-code-branch fas"></i></div>
+                    <h3>Développement Web</h3>
+                    <p>Création d'interfaces modernes, dynamiques et responsives.</p>
+                    <ul class="tags">
+                        <li>HTML5</li>
+                        <li>CSS</li>
+                        <li>javascript</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fa-database fas"></i></div>
+                    <h3>Bases de Données</h3>
+                    <p>Conception d'architectures relationnelles et requêtage optimisé.</p>
+                    <ul class="tags">
+                        <li>Méthode Merise (MCD/MLD)</li>
+                        <li>SQL</li>
+                        <li>phpMyAdmin</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fa-server fas"></i></div>
+                    <h3>cloud & Virtualisation</h3>
+                    <p>Déploiement de cloud privé avec Docker, Nextcloud, hyperviseurs (Type 1/2), concepts de virtualisation et conteneurisation.</p>
+                    <ul class="tags">
+                        <li>Docker</li>
+                        <li>Nextcloud</li>
+                        <li>Virtualisation</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Projets -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Projets Récents</h2>
+         <div class="projects-grid" >
+                
+                    
+             <div class="skill-card">
+                    <div class="project-card">
+                        <h3>maquette interactive</h3>
+                        <p>Conception d'une maquette complète de site sur Figma avant de coder : wireframes, choix typographiques, palette de couleurs, composants réutilisables et prototype interactif . Une introduction concrète au design UI/UX professionnel.</p>
+                        <div class="tags">
+                            <li>figma</li>
+                            <li>UI disign</li>
+                            <li>wireframes</li>
+                        </div>
+                         <div class="projet-action">
+                            <a href="maquette figma.html" style="display: inline-block; padding: 8px 16px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 15px;">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+
+              <!-- Projet 5 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3> Calculatrice interactive </h3>
+                        <p>Calculatrice fonctionnelle développée en HTML, CSS et JavaScript. Interface soignée avec gestion des opérations arithmétiques, logique de calcul en JS pur et mise en forme CSS responsive.</p>
+                        <div class="project-tags">
+                            <span>html</span>
+                            <span>javascript</span>
+                            <span>CSS</span>
+                        </div> <br>
+                        <div class="projet-action">
+                            <a href="calculatrice.html" style="display: inline-block; padding: 8px 16px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 15px;">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 6 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>formulaire d'inscription</h3>
+                        <p>Conception et développement d'un formulaire d'inscription complet avec validation, accessibilité et dans le cadre d'un TD </p>
+                        <div class="project-tags">
+                            <span>html</span>
+                            <span>javascript</span>
+                            <span>CSS</span>
+                        </div><br><br>
+                        <div class="projet-action">
+                            <a href="formulaire.html" style="display: inline-block; padding: 8px 16px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 15px;">Voir le projet</a>
+                        </div>
+                     </div>
+                </div>
+            </div>
+         </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Restons En Contact</h2>
+            <p class="contact-subtitle">Je suis ouverte aux stages, aux projets collaboratifs, aux opportunités ou simplement à discuter tech. N'hésitez pas à me contacter.</p>
+            
+            <div class="contact-wrapper">
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Votre Nom" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Votre Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" rows="5" placeholder="Votre Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn primary">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <p>&copy; 2026 Elvira. Tous droits réservés.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulaire Contact</title>
+</head>
+<body style="background: linear-gradient(rgba(30, 17, 150, 0.489),rgba(130, 22, 130, 0.301)) ;">
+
+<h1>Formulaire d'inscription</h1>
+
+<form id="monForm">
+  <label>Nom </label>
+      <input type="text" id="nom" placeholder="entrer votre nom">
+   <br><br>
+   <br>
+      <label>Prénom </label>
+      <input type="text" id="prenom" placeholder="entrer votre prenom">
+    <br><br>
+    <br>
+  <label>Sexe </label>
+    <label><input type="radio" name="sexe" value="Homme" required> Homme</label>
+    <label><input type="radio" name="sexe" value="Femme"> Femme</label>
+    <label><input type="radio" name="sexe" value="Autre"> Autre</label>
+  <br>
+  <br><br>
+  <label>Email </label>
+  <input type="email" id="email" placeholder="exemple@gmail.com" required>
+   <br><br>
+   <br>
+      <label>Téléphone</label>
+      <input type="tel" placeholder="6 92 13 38 15">
+
+    <br><br>
+    <br>
+      <label>Date de naissance</label>
+      <input type="date" id="naissance">
+
+  <br><br>
+  <br><label>Pays </label>
+  <select id="pays" required>
+    <option value="">-- Choisis ton pays --</option>
+    <option value="Cameroun">Cameroun</option>
+    <option value="France">France</option>
+    <option value="Canada">Canada</option>
+    <option value="Autre">Autre</option>
+  </select><br>
+  <br>
+  <br><label>Message</label><br>
+  <textarea id="message" rows="4" required placeholder="Dis-nous pourquoi tu nous contactes..."></textarea>
+  <br>
+  <br>
+  <label>
+    <input type="checkbox" id="newsletter"> 
+    j'accepte que mes données soient utilisées pour traiter ma demande. 
+    conformément a la politique de confidentialite.
+  </label>
+<br>
+<br>
+  <button type="submit" >Envoyer</button>
+  <button type="reset" >Effacer</button>
+  <button type="submit">Modifier</button>
+</form>
+<a href="index.html" style="display: inline-block; padding: 8px 16px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 15px;">retour a l'accueil</a>
+<a href="formulaire 2.html" style="display: inline-block; padding: 8px 16px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 15px;">suivant</a>
+</body>
+</html>
