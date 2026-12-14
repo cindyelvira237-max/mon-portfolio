@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProLink - Inscription</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-[#f8fafc] py-8 px-4">
+
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-10 relative">
+    
+    <a href="mode de conexion.html" class="absolute top-6 left-6 flex items-center space-x-1 text-sm font-medium text-gray-500 hover:text-[#0052cc] transition-colors duration-200 group">
+      <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+      <span>retour</span>
+    </a>
+    
+    <div class="text-center mb-8 mt-4">
+      <a href="accueil.html" class="flex justify-center items-center space-x-2 mb-3 inline-flex mx-auto">
+        <svg class="w-9 h-9 text-[#0052cc]" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+        <span class="text-2xl font-bold text-[#061c3f] tracking-tight">ProLink</span>
+      </a>
+      <h2 class="text-xl font-bold text-[#061c3f]">Créer votre compte</h2>
+      <p class="text-sm text-gray-500 mt-1">Rejoignez la plateforme dès aujourd'hui</p>
+    </div>
+
+    <form class="space-y-5" action="accueil.html" method="POST">
+      
+      <div>
+        <label for="register-name" class="block text-sm font-medium text-gray-700 mb-1.5">
+          Nom complet
+        </label>
+        <input 
+          type="text" 
+          id="register-name" 
+          name="fullname"
+          required 
+          placeholder="Ex: votre nom complet"
+          class="block w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm placeholder-gray-400 focus:border-[#0052cc] focus:ring-1 focus:ring-[#0052cc] focus:outline-none transition-all duration-200">
+      </div>
+
+      <div>
+        <label for="register-identity" class="block text-sm font-medium text-gray-700 mb-1.5">
+          Numéro de téléphone
+        </label>
+        <input 
+          type="text" 
+          id="register-identity" 
+          name="identity"
+          required 
+          placeholder="Ex: +2376xxxxxxxx"
+          class="block w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm placeholder-gray-400 focus:border-[#0052cc] focus:ring-1 focus:ring-[#0052cc] focus:outline-none transition-all duration-200">
+      </div>
+      <div>
+        <label for="register-identity" class="block text-sm font-medium text-gray-700 mb-1.5">
+          Adresse e-mail
+        </label>
+        <input 
+          type="text" 
+          id="register-identity" 
+          name="identity"
+          required 
+          placeholder="Ex: example@mail.com "
+          class="block w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm placeholder-gray-400 focus:border-[#0052cc] focus:ring-1 focus:ring-[#0052cc] focus:outline-none transition-all duration-200">
+      </div>
+      <div>
+        <label for="register-name" class="block text-sm font-medium text-gray-700 mb-1.5">
+          ville
+        </label>
+        <input 
+          type="text" 
+          id="register-name" 
+          name="fullname"
+          required 
+          placeholder="Ex: DOUALA"
+          class="block w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm placeholder-gray-400 focus:border-[#0052cc] focus:ring-1 focus:ring-[#0052cc] focus:outline-none transition-all duration-200">
+      </div>
+      <div>
+        <label for="register-name" class="block text-sm font-medium text-gray-700 mb-1.5">
+          Résidence
+        </label>
+        <input 
+          type="text" 
+          id="register-name" 
+          name="fullname"
+          required 
+          placeholder="Ex: AKWA"
+          class="block w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm placeholder-gray-400 focus:border-[#0052cc] focus:ring-1 focus:ring-[#0052cc] focus:outline-none transition-all duration-200">
+      </div>
+      <div>
+        <label for="register-identity" class="block text-sm font-medium text-gray-700 mb-1.5">
+          Sexe
+        </label>
+         <input type="radio" name="sexe"> Homme<br>
+         <input type="radio" name="sexe"> Femme<br><br>
+        
+      </div>
+      
+
+      <div>
+        <label for="register-password" class="block text-sm font-medium text-gray-700 mb-1.5">
+          Créer un mot de passe
+        </label>
+        <input 
+          type="password" 
+          id="register-password" 
+          name="password"
+          required 
+          placeholder="••••••••"
+          class="block w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm placeholder-gray-400 focus:border-[#0052cc] focus:ring-1 focus:ring-[#0052cc] focus:outline-none transition-all duration-200">
+      </div>
+
+      <div class="flex items-start text-sm">
+        <div class="flex items-center h-5">
+          <input 
+            id="terms" 
+            name="terms" 
+            type="checkbox" 
+            required 
+            class="h-4 w-4 rounded border-gray-300 text-[#0052cc] focus:ring-[#0052cc] cursor-pointer">
+        </div>
+        <div class="ml-2 text-gray-600">
+          <label for="terms" class="cursor-pointer select-none">
+            J'accepte les <a href="#" class="font-medium text-[#0052cc] hover:underline">Conditions d'utilisation</a> et la <a href="#" class="font-medium text-[#0052cc] hover:underline">Politique de confidentialité</a>.
+          </label>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <button type="submit" 
+          class="w-full bg-[#0052cc] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#0040a3] focus:outline-none focus:ring-2 focus:ring-[#0052cc] focus:ring-offset-2 shadow-sm transition-all duration-200">
+          S'inscrire
+        </button>
+      </div>
+    </form>
+
+    <div class="mt-6 text-center text-sm text-gray-500">
+      Vous avez déjà un compte ? 
+      <a href="#" class="font-medium text-[#0052cc] hover:text-[#0040a3] transition-colors">Se connecter</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

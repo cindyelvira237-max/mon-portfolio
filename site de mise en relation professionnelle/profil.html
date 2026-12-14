@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProLink - Profil professionnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ===== STYLES SPÉCIFIQUES À LA PAGE PROFIL ===== */
+  .profile-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .profile-left { display: flex; gap: 18px; align-items: center; }
+  .profile-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--primary); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; font-weight: 700; flex-shrink: 0;
+  }
+  .profile-name { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; }
+  .verified-badge {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--primary); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .profile-role { color: var(--text-gray); font-size: 0.95rem; margin: 4px 0; }
+  .profile-location { display: flex; align-items: center; gap: 6px; color: var(--text-gray); font-size: 0.85rem; }
+
+  .section-card { margin-bottom: 20px; }
+  .section-card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
+  .section-card p { color: var(--text-gray); line-height: 1.6; font-size: 0.92rem; }
+
+  .skills-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-tag { background: var(--primary-light); color: var(--primary); font-weight: 600; font-size: 0.85rem; padding: 6px 14px; border-radius: 6px; }
+
+  .experience-item { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .experience-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .experience-item h3 { font-size: 0.98rem; font-weight: 600; }
+  .experience-item .exp-company { color: var(--primary); font-size: 0.85rem; font-weight: 500; margin-bottom: 2px; }
+  .experience-item .exp-date { color: var(--text-gray); font-size: 0.8rem; margin-bottom: 6px; }
+  .experience-item p { color: var(--text-gray); font-size: 0.88rem; line-height: 1.5; }
+
+  .page-content { max-width: 760px; }
+
+  @media (max-width: 600px) {
+    .profile-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="app-layout">
+
+  <!-- ===== BARRE LATÉRALE ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"></path>
+          <circle cx="17" cy="7" r="3"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+        </svg>
+      </span>
+      ProLink
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="tableau de bord.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Tableau de bord
+      </a>
+      <a href="offres.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Mes offres
+      </a>
+      <a href="profil.html" class="nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        profil 
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Mes candidatures
+      </a>
+      <a href="messagerie.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages
+        <span class="nav-badge">3</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Favoris
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Évaluations
+      </a>
+      <div class="nav-separator"></div>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"/></svg>
+        Paramètres
+      </a>
+      <a href="accueil.html" class="nav-item nav-item-bottom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Déconnexion
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ===== ZONE PRINCIPALE ===== -->
+  <div class="main">
+
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="menu-toggle" aria-label="Ouvrir le menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <h1>Profil professionnel</h1>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span class="dot"></span>
+        </button>
+        <div class="user-chip">
+          <div class="avatar">TE</div>
+          <div>
+            <strong>TEDHIO ELVIRA</strong>
+            <small>Développeur Full Stack</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- ===== EN-TÊTE DU PROFIL ===== -->
+      <div class="card profile-card">
+        <div class="profile-left">
+          <div class="profile-avatar">TE</div>
+          <div>
+            <div class="profile-name">
+              TEDHIO ELVIRA
+              <span class="verified-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+            </div>
+            <div class="profile-role">Développeur Full Stack</div>
+            <div class="profile-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Douala, akwa-nord
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline">Modifier le profil</button>
+      </div>
+
+      <!-- ===== À PROPOS ===== -->
+      <div class="card section-card">
+        <h2>À propos</h2>
+        <p>Développeur passionné avec 5 ans d'expérience dans la conception et le développement d'applications web et mobiles.</p>
+      </div>
+
+      <!-- ===== COMPÉTENCES ===== -->
+      <div class="card section-card">
+        <h2>Compétences</h2>
+        <div class="skills-list">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Figma</span>
+        </div>
+      </div>
+
+      <!-- ===== EXPÉRIENCES ===== -->
+      <div class="card section-card">
+        <h2>Expériences</h2>
+
+        <div class="experience-item">
+          <h3>Développeur Full Stack</h3>
+          <div class="exp-company">TechSolutions</div>
+          <div class="exp-date">Janv. 2021 - Présent</div>
+        </div>
+
+        <div class="experience-item">
+          <h3>Développeur Frontend</h3>
+          <div class="exp-company">WebAgency</div>
+          <div class="exp-date">Juin 2023 - Déc. 2025</div>
+          <p>Intégration de maquettes et développement d'interfaces utilisateur.</p>
+        </div>
+
+        <div class="experience-item">
+          <h3>Stagiaire Développeur</h3>
+          <div class="exp-company">camtel</div>
+          <div class="exp-date">Janv. 2022 - Mars 2023</div>
+          <p>Développement de modules et corrections de bugs.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

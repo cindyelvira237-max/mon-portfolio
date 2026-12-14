@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProLink - Connexion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="h-full flex items-center justify-center bg-[#f8fafc] p-4">
+
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-10 relative">
+    
+    <button onclick="alert('Redirection vers l\'accueil...');" class="absolute top-6 left-6 flex items-center space-x-1 text-sm font-medium text-gray-500 hover:text-[#0052cc] transition-colors duration-200 group">
+      <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+      <a href="accueil.html">
+      <span>Accueil</span>
+      </a>
+    </button>
+    
+    <div class="text-center mb-8 mt-4">
+      <div onclick="alert('Redirection vers l\'accueil...');" class="flex justify-center items-center space-x-2 mb-3 cursor-pointer inline-flex mx-auto">
+        <svg class="w-9 h-9 text-[#0052cc]" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+        <span class="text-2xl font-bold text-[#061c3f] tracking-tight">ProLink</span>
+      </div>
+      <h2 class="text-xl font-bold text-[#061c3f]">Se connecter à votre espace</h2>
+      <p class="text-sm text-gray-500 mt-1">Veuillez entrer vos accès pour continuer</p>
+    </div>
+
+    <form class="space-y-5" action="tableau de bord.html" method="post">
+      
+      <div>
+        <label for="login-identity" class="block text-sm font-medium text-gray-700 mb-1.5">
+          Numéro de téléphone ou adresse e-mail
+        </label>
+        <input 
+          type="text" 
+          id="login-identity" 
+          required 
+          placeholder="Ex: example@mail.com ou +2376xxxxxxxx"
+          class="block w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm placeholder-gray-400 focus:border-[#0052cc] focus:ring-1 focus:ring-[#0052cc] focus:outline-none transition-all duration-200">
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700 mb-1.5">Mot de passe</label>
+        <input type="password" id="password" required placeholder="••••••••"
+          class="block w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm placeholder-gray-400 focus:border-[#0052cc] focus:ring-1 focus:ring-[#0052cc] focus:outline-none transition-all duration-200">
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <label class="flex items-center text-gray-600 cursor-pointer select-none">
+          <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-[#0052cc] focus:ring-[#0052cc] mr-2 cursor-pointer">
+          Se souvenir de moi
+        </label>
+        <a href="#" class="font-medium text-[#0052cc] hover:text-[#0040a3] transition-colors">Mot de passe oublié ?</a>
+      </div>
+
+      <div class="pt-2">
+        <button type="submit" 
+          class="w-full bg-[#0052cc] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#0040a3] focus:outline-none focus:ring-2 focus:ring-[#0052cc] focus:ring-offset-2 shadow-sm transition-all duration-200">
+          Se connecter
+        
+        </button>
+
+      </div>
+    </form>
+
+    <div class="mt-6 text-center text-sm text-gray-500">
+      Nouveau sur ProLink ? 
+      <a href="s'inscrire.html" class="font-medium text-[#0052cc] hover:text-[#0040a3] transition-colors">Créer un compte</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

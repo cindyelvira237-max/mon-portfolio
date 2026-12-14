@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProLink - Tableau de bord Entreprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ===== STYLES SPÉCIFIQUES ENTREPRISE ===== */
+
+  .candidat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    margin-bottom: 12px;
+  }
+
+  .candidat-left { display: flex; align-items: center; gap: 14px; }
+
+  .candidat-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--primary);
+    color: #fff; font-weight: 700; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .candidat-info h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+  .candidat-info .poste { color: var(--text-gray); font-size: 0.82rem; margin-bottom: 6px; }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .status-badge.nouveau { background: #EEF3FF; color: var(--primary); }
+  .status-badge.entretien { background: #FFF7ED; color: #F59E0B; }
+  .status-badge.retenu { background: #ECFDF5; color: #10B981; }
+
+  .candidat-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .candidat-time { color: var(--text-gray); font-size: 0.78rem; font-style: italic; }
+
+  .action-btn {
+    padding: 7px 14px; border-radius: 7px; font-size: 0.82rem;
+    font-weight: 600; font-family: inherit; cursor: pointer;
+    border: 1px solid transparent; transition: all 0.15s;
+  }
+  .action-btn-voir { background: var(--primary-light); color: var(--primary); border-color: #D6E2FF; }
+  .action-btn-voir:hover { background: #D6E2FF; }
+
+  .offre-publiee {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border: 1px solid var(--border);
+    border-radius: var(--radius); background: #fff; margin-bottom: 12px;
+  }
+  .offre-publiee-left h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .offre-publiee-left .offre-meta { display: flex; gap: 10px; align-items: center; }
+  .offre-publiee-left .offre-date { color: var(--text-gray); font-size: 0.8rem; }
+
+  .offre-stats { display: flex; gap: 16px; align-items: center; }
+  .offre-stat-item { text-align: center; }
+  .offre-stat-item .val { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+  .offre-stat-item .lbl { font-size: 0.72rem; color: var(--text-gray); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 26px; }
+
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+    .candidat-card { flex-direction: column; align-items: flex-start; }
+    .candidat-right { width: 100%; justify-content: space-between; }
+    .offre-publiee { flex-direction: column; gap: 12px; }
+    .offre-stats { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+<div class="app-layout">
+
+  <!-- ===== SIDEBAR ENTREPRISE ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><circle cx="17" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      </span>
+      <span><span class="logo-pro">Pro</span>Link</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="tableau de bord entreprise.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Tableau de bord
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Mes offres
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Candidatures
+        <span class="nav-badge">8</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Entretiens
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages
+        <span class="nav-badge">3</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Mon entreprise
+      </a>
+      <div class="nav-separator"></div>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 9"/></svg>
+        Paramètres
+      </a>
+      <a href="accueil.html" class="nav-item nav-item-bottom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Déconnexion
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ===== ZONE PRINCIPALE ===== -->
+  <div class="main">
+
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-toggle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h1>Tableau de bord</h1>
+      </div>
+      <div class="topbar-right">
+        <button class="notif-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <div class="user-chip">
+          <div class="avatar-img" style="background:#1A1F36;">TC</div>
+          <div>
+            <strong>TechCorp</strong>
+            <small>Entreprise</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- ===== STATISTIQUES ===== -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Offres publiées</div>
+          <div class="stat-value">6</div>
+          <a href="#" class="link-voir" style="font-size:0.78rem;">Voir tout</a>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Candidatures reçues</div>
+          <div class="stat-value">48</div>
+          <a href="#" class="link-voir" style="font-size:0.78rem;">Voir tout</a>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Entretiens planifiés</div>
+          <div class="stat-value">5</div>
+          <a href="#" class="link-voir" style="font-size:0.78rem;">Voir tout</a>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Recrutements</div>
+          <div class="stat-value">3</div>
+          <a href="#" class="link-voir" style="font-size:0.78rem;">Voir tout</a>
+        </div>
+      </div>
+
+      <!-- ===== DEUX COLONNES ===== -->
+      <div class="two-col">
+
+        <!-- Offres publiées -->
+        <div>
+          <div class="section-header">
+            <h2>Mes offres publiées</h2>
+            <a href="#" class="link-voir">Voir toutes</a>
+          </div>
+
+          <div class="offre-publiee">
+            <div class="offre-publiee-left">
+              <h3>Développeur Full Stack</h3>
+              <div class="offre-meta">
+                <span class="tag" style="background:#F5F7FF;">CDI</span>
+                <span class="tag" style="background:#F5F7FF;">Télétravail</span>
+                <span class="offre-date">Publiée il y a 2 jours</span>
+              </div>
+            </div>
+            <div class="offre-stats">
+              <div class="offre-stat-item">
+                <div class="val">24</div>
+                <div class="lbl">Candidats</div>
+              </div>
+              <div class="offre-stat-item">
+                <div class="val">3</div>
+                <div class="lbl">Entretiens</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="offre-publiee">
+            <div class="offre-publiee-left">
+              <h3>UI/UX Designer</h3>
+              <div class="offre-meta">
+                <span class="tag" style="background:#F5F7FF;">Freelance</span>
+                <span class="tag" style="background:#F5F7FF;">Mission</span>
+                <span class="offre-date">Publiée il y a 5 jours</span>
+              </div>
+            </div>
+            <div class="offre-stats">
+              <div class="offre-stat-item">
+                <div class="val">12</div>
+                <div class="lbl">Candidats</div>
+              </div>
+              <div class="offre-stat-item">
+                <div class="val">2</div>
+                <div class="lbl">Entretiens</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="offre-publiee">
+            <div class="offre-publiee-left">
+              <h3>Chef de projet digital</h3>
+              <div class="offre-meta">
+                <span class="tag" style="background:#F5F7FF;">CDI</span>
+                <span class="tag" style="background:#F5F7FF;">Hybride</span>
+                <span class="offre-date">Publiée il y a 7 jours</span>
+              </div>
+            </div>
+            <div class="offre-stats">
+              <div class="offre-stat-item">
+                <div class="val">12</div>
+                <div class="lbl">Candidats</div>
+              </div>
+              <div class="offre-stat-item">
+                <div class="val">0</div>
+                <div class="lbl">Entretiens</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Publier une nouvelle offre
+          </button>
+        </div>
+
+        <!-- Candidatures récentes -->
+        <div>
+          <div class="section-header">
+            <h2>Candidatures récentes</h2>
+            <a href="#" class="link-voir">Voir toutes</a>
+          </div>
+
+          <div class="candidat-card">
+            <div class="candidat-left">
+              <div class="candidat-avatar">TE</div>
+              <div class="candidat-info">
+                <h3>TEDHIO ELVIRA</h3>
+                <div class="poste">Développeur Full Stack</div>
+                <span class="status-badge nouveau">● Nouveau</span>
+              </div>
+            </div>
+            <div class="candidat-right">
+              <span class="candidat-time">Il y a 2h</span>
+              <button class="action-btn action-btn-voir">Voir le profil</button>
+            </div>
+          </div>
+
+          <div class="candidat-card">
+            <div class="candidat-left">
+              <div class="candidat-avatar" style="background:#9B5DE5;">SL</div>
+              <div class="candidat-info">
+                <h3>Sophie Laurent</h3>
+                <div class="poste">UI/UX Designer</div>
+                <span class="status-badge entretien">● Entretien planifié</span>
+              </div>
+            </div>
+            <div class="candidat-right">
+              <span class="candidat-time">Hier</span>
+              <button class="action-btn action-btn-voir">Voir le profil</button>
+            </div>
+          </div>
+
+          <div class="candidat-card">
+            <div class="candidat-left">
+              <div class="candidat-avatar" style="background:#10B981;">KN</div>
+              <div class="candidat-info">
+                <h3>Karim Ndiaye</h3>
+                <div class="poste">Développeur Full Stack</div>
+                <span class="status-badge retenu">● Retenu</span>
+              </div>
+            </div>
+            <div class="candidat-right">
+              <span class="candidat-time">Il y a 3 jours</span>
+              <button class="action-btn action-btn-voir">Voir le profil</button>
+            </div>
+          </div>
+
+          <div class="candidat-card">
+            <div class="candidat-left">
+              <div class="candidat-avatar" style="background:#F59E0B;">AM</div>
+              <div class="candidat-info">
+                <h3>Amina Mbaye</h3>
+                <div class="poste">Chef de projet digital</div>
+                <span class="status-badge nouveau">● Nouveau</span>
+              </div>
+            </div>
+            <div class="candidat-right">
+              <span class="candidat-time">Il y a 4 jours</span>
+              <button class="action-btn action-btn-voir">Voir le profil</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
